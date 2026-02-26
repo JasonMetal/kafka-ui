@@ -6,6 +6,8 @@ services:
       - 8080:8080
     environment:
       - KAFKA_CLUSTERS_0_NAME=local
-      # for docker-desktop
-      #- KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=host.docker.internal:9092
-      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=192.168.110.212:9092
+      # 临时改为宿主机 IP:9092（替代 kafka:29092）
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=192.168.1.58:9092
+      # 增加连接超时，避免启动时的临时连接失败
+      - KAFKA_CLUSTERS_0_PROPERTIES_CONNECTIONS_MAX_IDLE_MS=300000
+      - KAFKA_CLUSTERS_0_PROPERTIES_REQUEST_TIMEOUT_MS=30000
